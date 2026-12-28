@@ -6,6 +6,24 @@
 
 * **websockets:** Opt in to SDK errors on connect with `websocket_connection_options={"use_sdk_errors": True}` (default in v4) ([#4384](https://github.com/openai/openai-python/issues/4384)).
 
+## [3.77.0](https://github.com/openai/openai-python/compare/v3.76.1...v3.77.0) (2026-12-28)
+
+
+### Features
+
+* **api:** expand model listing, agent, media, and admin APIs ([#4546](https://github.com/openai/openai-python/issues/4546)) ([0804861](https://github.com/openai/openai-python/commit/0804861b046b819b56c0ad619a0db4ca06c7a235))
+* **api:** support organization profiles and policy settings ([#4551](https://github.com/openai/openai-python/issues/4551)) ([feea9da](https://github.com/openai/openai-python/commit/feea9da036222246eecef6fcdd8778c57734be6b))
+
+
+### Chores
+
+* **deps-dev:** bump the python-maintenance group with 5 updates ([#4537](https://github.com/openai/openai-python/issues/4537)) ([3e432ed](https://github.com/openai/openai-python/commit/3e432ed070623e8b2ea7e131d06b297ca0d36b73))
+* **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#4573](https://github.com/openai/openai-python/issues/4573)) ([0474c8f](https://github.com/openai/openai-python/commit/0474c8fc18f136d0a34be627e10d9637733a651e))
+* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.4 ([#4572](https://github.com/openai/openai-python/issues/4572)) ([20a36d6](https://github.com/openai/openai-python/commit/20a36d638384db3e4fdb7fb0fd870d06a802a6c2))
+* **deps:** bump openai/codex-action from 1.15 to 1.16 ([#4571](https://github.com/openai/openai-python/issues/4571)) ([8aa5ecc](https://github.com/openai/openai-python/commit/8aa5ecc547e5d3f563d6b22669265d17ac2541a4))
+* **deps:** bump the codeql group with 2 updates ([#4570](https://github.com/openai/openai-python/issues/4570)) ([afa7ba9](https://github.com/openai/openai-python/commit/afa7ba95353001646332e3aca6c9bcc0073951ea))
+* **deps:** bump the python-maintenance group with 4 updates ([#4569](https://github.com/openai/openai-python/issues/4569)) ([253c13a](https://github.com/openai/openai-python/commit/253c13aa809269857f2f6f9164fe005b1d9b43a8))
+
 ## [3.76.1](https://github.com/openai/openai-python/compare/v3.76.0...v3.76.1) (2026-12-23)
 
 
