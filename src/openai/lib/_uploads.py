@@ -46,6 +46,11 @@ def upload_file_chunked(
     # and parts.create() may replace the logger before each log call.
     from ..resources.uploads import uploads as resource_module
 
+    if part_size is None:
+        part_size = resource_module.DEFAULT_PART_SIZE
+    if part_size <= 0:
+        raise ValueError("`part_size` must be greater than zero")
+
     if isinstance(file, builtins.bytes):
         if filename is None:
             raise TypeError("The `filename` argument must be given for in-memory files")
@@ -70,9 +75,6 @@ def upload_file_chunked(
     )
 
     part_ids: list[str] = []
-
-    if part_size is None:
-        part_size = resource_module.DEFAULT_PART_SIZE
 
     if isinstance(file, builtins.bytes):
         buf: io.FileIO | io.BytesIO = io.BytesIO(file)
@@ -124,6 +126,11 @@ async def async_upload_file_chunked(
     # and parts.create() may replace the logger before each log call.
     from ..resources.uploads import uploads as resource_module
 
+    if part_size is None:
+        part_size = resource_module.DEFAULT_PART_SIZE
+    if part_size <= 0:
+        raise ValueError("`part_size` must be greater than zero")
+
     if isinstance(file, builtins.bytes):
         if filename is None:
             raise TypeError("The `filename` argument must be given for in-memory files")
@@ -149,9 +156,6 @@ async def async_upload_file_chunked(
     )
 
     part_ids: list[str] = []
-
-    if part_size is None:
-        part_size = resource_module.DEFAULT_PART_SIZE
 
     if isinstance(file, anyio.Path):
         fd = await file.open("rb")

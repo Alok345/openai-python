@@ -162,6 +162,28 @@ async def test_memory_upload_requires_metadata_before_requests(asynchronous: boo
     assert calls == []
 
 
+@pytest.mark.parametrize("part_size", [0, -1])
+async def test_non_positive_part_size_fails_before_requests(asynchronous: bool, part_size: int) -> None:
+    calls: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        calls.append(request)
+        raise AssertionError("invalid part size must fail before making a request")
+
+    async with upload_client(asynchronous, handler) as client:
+        with pytest.raises(ValueError, match="part_size.*greater than zero"):
+            await upload(
+                client,
+                file=b"synthetic",
+                filename="example.bin",
+                bytes=9,
+                mime_type="application/octet-stream",
+                purpose="assistants",
+                part_size=part_size,
+            )
+    assert calls == []
+
+
 @pytest.mark.parametrize("fail_part", [False, True], ids=["success", "part-failure"])
 async def test_path_handle_closes_and_failure_skips_completion(
     asynchronous: bool, fail_part: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
